@@ -15,4 +15,5 @@ export const userService = {
     const response = await apiClient.put(`/usuarios/${documento}`, data);
     return response.data;
   },
+
 };

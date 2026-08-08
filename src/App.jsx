@@ -5,40 +5,9 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AdminLayout } from "./components/layout/AdminLayout";
 import { PerfilPage } from "./pages/PerfilPage";
 import { PreferenciasProvider } from "./context/PreferenciasContext";
-import { PreferenciasPage } from './pages/PreferenciasPage';
-
-const DashboardPage = () => (
-  <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-    <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
-      🌱 Resumen General
-    </h2>
-    <p className="text-sm text-slate-600 dark:text-slate-400">
-      Bienvenido al panel de control de WinBin.
-    </p>
-  </div>
-);
-
-const UsuariosPage = () => (
-  <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-    <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
-      👥 Gestión de Usuarios
-    </h2>
-    <p className="text-sm text-slate-600 dark:text-slate-400">
-      Lista y administración de usuarios del sistema.
-    </p>
-  </div>
-);
-
-const RegistrosPage = () => (
-  <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-    <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
-      ♻️ Registros de Reciclaje
-    </h2>
-    <p className="text-sm text-slate-600 dark:text-slate-400">
-      Histórico de material reciclado recolectado.
-    </p>
-  </div>
-);
+import { PreferenciasPage } from "./pages/PreferenciasPage";
+import { RecordPage } from "./pages/RecordPage";
+import { UsersPage } from "./pages/UsersPage";
 
 export default function App() {
   return (
@@ -53,14 +22,116 @@ export default function App() {
               />
             }
           />
-          |
           <Route
             element={<ProtectedRoute allowedRoles={["ROLE_ADMIN", "ADMIN"]} />}
           >
             <Route element={<AdminLayout />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/usuarios" element={<UsuariosPage />} />
-              <Route path="/registros" element={<RegistrosPage />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <RecordPage
+                    title="Resumen General"
+                    icon="🌱"
+                    description="Bienvenido al panel de control de WinBin."
+                  />
+                }
+              />
+              <Route
+                path="/auditoria"
+                element={
+                  <RecordPage
+                    title="Auditoría"
+                    icon="📋"
+                    description="Registro de acciones y cambios realizados en el sistema."
+                  />
+                }
+              />
+              <Route
+                path="/categoria-puntaje"
+                element={
+                  <RecordPage
+                    title="Categoría Puntaje"
+                    icon="⭐"
+                    description="Gestión de categorías y puntajes del sistema de recompensas."
+                  />
+                }
+              />
+              <Route
+                path="/cursos"
+                element={
+                  <RecordPage
+                    title="Cursos"
+                    icon="📚"
+                    description="Administración de cursos y grupos académicos."
+                  />
+                }
+              />
+              <Route
+                path="/detalle-session"
+                element={
+                  <RecordPage
+                    title="Detalle Sesión"
+                    icon="🕐"
+                    description="Detalle de sesiones de reciclaje y actividad de usuarios."
+                  />
+                }
+              />
+              <Route
+                path="/historial-ganadores"
+                element={
+                  <RecordPage
+                    title="Historial Ganadores"
+                    icon="🏆"
+                    description="Histórico de ganadores en rankings y competencias."
+                  />
+                }
+              />
+              <Route
+                path="/material"
+                element={
+                  <RecordPage
+                    title="Material"
+                    icon="♻️"
+                    description="Catálogo y gestión de materiales reciclables."
+                  />
+                }
+              />
+              <Route
+                path="/periodo-ranking"
+                element={
+                  <RecordPage
+                    title="Periodo Ranking"
+                    icon="📊"
+                    description="Configuración de periodos y rankings del sistema."
+                  />
+                }
+              />
+              <Route
+                path="/recursos-multimedia"
+                element={
+                  <RecordPage
+                    title="Recursos Multimedia"
+                    icon="🎬"
+                    description="Gestión de imágenes, videos y recursos educativos."
+                  />
+                }
+              />
+              <Route
+                path="/registro-ia"
+                element={
+                  <RecordPage
+                    title="Registro IA"
+                    icon="🤖"
+                    description="Registros generados por el módulo de inteligencia artificial."
+                  />
+                }
+              />
+              <Route
+                path="/usuarios"
+                element={
+                  <UsersPage/>
+                }
+              />
               <Route path="/Perfil" element={<PerfilPage />} />
               <Route path="/Preferencias" element={<PreferenciasPage />} />
             </Route>
