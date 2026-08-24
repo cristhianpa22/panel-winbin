@@ -27,7 +27,7 @@ export const useDataTable = (endpoint) => {
 
   // 2. Iniciar edición
   const startEditing = (row) => {
-    setEditingId(row.id);
+    setEditingId(row.documento);
     setEditFormData({ ...row });
   };
 
@@ -45,10 +45,20 @@ export const useDataTable = (endpoint) => {
   // 5. Guardar cambios en la API (PUT / PATCH)
   const saveRow = async (documento) => {
     try {
-      const response = await apiClient.put(`${endpoint}/${documento}`, editFormData);
+      const original = data.find((item) => item.documento === documento) || {};
+      const merged = { ...original, ...editFormData };
+      const payload = Object.fromEntries(
+        Object.entries(merged).filter(([_,v])=> v !== null && v !== undefined )
+      )
+
+      console.log('PUT', `${endpoint}/${encodeURIComponent(documento)}`, payload);
+      
+      const response = await apiClient.put(`${endpoint}/${documento}`, payload);
+
+      const updated = response && response.data && Object.keys(response.data).length > 0 ? response.data : merged;
       // Actualizar estado local sin recargar
       setData((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, ...response.data } : item))
+        prev.map((item) => (item.documento === documento ? { ...item, ...response.data } : item))
       );
       setEditingId(null);
     } catch (error) {

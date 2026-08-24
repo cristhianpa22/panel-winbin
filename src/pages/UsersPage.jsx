@@ -11,7 +11,8 @@ export const UsersPage = () => {
     { header: 'Documento', accessor: 'documento', editable: false },
     { header: 'Nombre', accessor: 'nombre', editable: true },
     { header: 'Rol', accessor: 'rol', editable: true },
-    { header: 'Id_curso', accessor: 'id_curso', editable: true},
+    { header: 'id_curso', accessor: 'id_curso', editable: true},
+    { header: 'Contraseña', accessor: 'contrasenna', editable: false},
     { header: 'puntos', accessor: 'puntos', editable: false},
     { header: 'activo', accessor: 'activo', editable: true}
   ];
